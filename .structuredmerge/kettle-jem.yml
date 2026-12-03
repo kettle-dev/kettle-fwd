@@ -274,7 +274,7 @@ workflows:
   # Rubies it is not installed, and `rake duel` only warns. While Duel is
   # off, kettle-jem neither writes nor removes .duel.rb, perf.yml, or
   # duel.gemfile, so a project's own copies stay as they are.
-  # duel: true
+  duel: true
   # preset: framework
   # framework_matrix:
   #   dimension: activerecord
