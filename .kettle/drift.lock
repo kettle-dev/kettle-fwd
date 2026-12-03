@@ -1,4 +1,13 @@
 {
+  "- documentation (1)\n- other (3)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        33,
+        95
+      ]
+    }
+  ],
   "config: .licenserc.yaml\nmode: \"check\"": [
     {
       "file": ".github/workflows/license-eye.yml",
