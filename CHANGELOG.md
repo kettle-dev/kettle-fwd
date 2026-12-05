@@ -22,13 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 11 project files since the last release:
-  - dependencies (9)
-  - other (2)
-
-- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
-  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
-
 ### Deprecated
 
 ### Removed
@@ -36,6 +29,22 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [0.1.4] - 2026-12-04
+
+- TAG: [v0.1.4][0.1.4t]
+- COVERAGE: 100.00% -- 12/12 lines in 2 files
+- BRANCH COVERAGE: 0.00% -- 0/0 branches in 2 files
+- 50.00% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 11 project files since the last release:
+  - dependencies (9)
+  - other (2)
+
+- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
+  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
 
 ## [0.1.3] - 2026-12-04
 
@@ -203,7 +212,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20260802-001 - Devcontainer JSON files now merge as JSONC,
   preserving comments and trailing commas during template updates.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.3...v0.1.4
+[0.1.4t]: https://github.com/kettle-dev/kettle-fwd/releases/tag/v0.1.4
 [0.1.3]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.2...v0.1.3
 [0.1.3t]: https://github.com/kettle-dev/kettle-fwd/releases/tag/v0.1.3
 [0.1.2]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.1...v0.1.2
