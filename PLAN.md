@@ -93,7 +93,9 @@ tag_prefix: "ruby-openid2/"
 8. **Re-templating can undo flip edits.** kettle-jem 8.0.2 dropped ruby-openid's README note,
    guessed `sig/<gem name>.rbs` instead of the entrypoint path, and committed a lockfile with a
    local-build checksum. Diff every retemplate against the flip commit.
-9. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
+9. **README is template-managed.** Only `Synopsis`, `Configuration`, and `Basic Usage` survive
+   kettle-jem; put migration notes in Synopsis.
+10. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
    `fwd/<name>/`. Keep kettle-jem out of `fwd/` until ast-template has an ownership model.
 
 ## Extract from kettle-jem into ast-template
@@ -162,7 +164,8 @@ Runbook:
 `rots` (ruby-openid org, the test OpenID server) depends on `ruby-openid2 ~> 3.1`. Until it
 depends on `ruby-openid ~> 3.2`, rack-openid's test bundle loads both `ruby-openid` and
 `ruby-openid2`, which both ship `lib/openid.rb` (Hazard 1). Release a rots update before or
-with rack-openid 2.1.0.
+with rack-openid 2.1.0. Draft PR: https://github.com/ruby-openid/rots/pull/20 (rots 1.1.0);
+rack-openid now requires `rots ~> 1.1`.
 
 ### 3. omniauth-jwt (canonical) / omniauth-jwt2 (fwd)
 
