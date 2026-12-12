@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.1.6] - 2026-12-12
+
+- TAG: [v0.1.6][0.1.6t]
+- COVERAGE: 100.00% -- 12/12 lines in 2 files
+- BRANCH COVERAGE: 0.00% -- 0/0 branches in 2 files
+- 50.00% documented
+
+### Added
+
 - kettle-jem-template-20261206-002 - New optional `templates.include` / `templates.exclude` config keys layer durable per-project deviations over the template profile's default entries; both are re-applied on every templating run. Typical use: monorepos that lint at the root can exclude member RuboCop configs (`exclude: [.rubocop, .rubocop.yml, .rubocop_rspec.yml]`) without the profile sync restoring them.
 
 ### Changed
@@ -34,10 +53,6 @@ Please file a bug if you notice a violation of semantic versioning.
   (default requirements `"< 3", ">= 1.16.2"`, was `"~> 1.16", ">= 1.16.2"`), so bundles resolve the TSLP 2.0 alef-generated native binding; TSLP 2.0 requires Ruby >= 3.3, so older Rubies keep resolving 1.x.
 - kettle-jem-template-20261207-001 - Documented the changelog and release policy in `AGENTS.md`: user-facing changes require an `## [Unreleased]` entry in `CHANGELOG.md` in the same PR (added via `bundle exec kettle-changelog --add-unreleased-entry`, the only approved method), purely internal changes need no entry, and no release should be proposed or cut when `## [Unreleased]` is empty.
 - kettle-jem-template-20261210-003 - Gated `.github/workflows/platforms.yml` pull requests (macOS and Windows) on branch names (`platforms/*`, `macos/*`, `windows/*`, `feature/release*`) or `Release ` PR titles — matching JRuby and TruffleRuby workflows — and documented the branch conventions in `CONTRIBUTING.md`.
-
-### Deprecated
-
-### Removed
 
 ### Fixed
 
@@ -58,8 +73,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261212-001 - License links in generated `LICENSE.md` and `README.md` percent-encode spaces in license file names (e.g. `Apache%20Software%20License%202.0.md`); raw spaces made the link target an invalid URI and crashed `rake yard` via `yard-relative_markdown_links`.
 
 - kettle-jem-template-20261212-002 - The generated gemspec packages the RBS signature at `sig/<entrypoint_require>.rbs`, the path kettle-jem writes it to; gems whose name differs from their entrypoint (e.g. `ruby-openid` -> `openid`) no longer silently drop the signature from the package.
-
-### Security
 
 ## [0.1.5] - 2026-12-06
 
@@ -260,7 +273,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20260802-001 - Devcontainer JSON files now merge as JSONC,
   preserving comments and trailing commas during template updates.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.5...v0.1.6
+[0.1.6t]: https://github.com/kettle-dev/kettle-fwd/releases/tag/v0.1.6
 [0.1.5]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.4...v0.1.5
 [0.1.5t]: https://github.com/kettle-dev/kettle-fwd/releases/tag/v0.1.5
 [0.1.4]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.3...v0.1.4
