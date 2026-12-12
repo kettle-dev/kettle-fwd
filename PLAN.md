@@ -88,7 +88,9 @@ tag_prefix: "ruby-openid2/"
 6. **Clean-install check.** Build both gems and install them into an empty gem home on the
    newest Ruby. The test bundle hides missing runtime deps (ruby-openid needed `logger`,
    `rexml`, and a `CGI.parse` replacement on Ruby 4.0). `kettle-fwd check` should do this.
-7. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
+7. **Unreleased canonical deps.** Downstream flips must test against unreleased canonical
+   gems (nomono sibling paths) and must not commit lockfiles with local paths.
+8. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
    `fwd/<name>/`. Keep kettle-jem out of `fwd/` until ast-template has an ownership model.
 
 ## Extract from kettle-jem into ast-template
@@ -140,6 +142,10 @@ State:
 - `ruby-openid/rack-openid@master` is a stale copy of rack-openid2 (gemspec name is still
   `rack-openid2`, not kettle-jem templated). `ruby-openid/rack-openid2@main` is current.
 - Same namespace (`Rack::OpenID`).
+
+Status: draft PR https://github.com/ruby-openid/rack-openid/pull/7. `rack-openid2@main`
+already held everything from `rack-openid@master` (incl. PR #5); master history merged with
+`-s ours`. Open: default branch is `master`, but CI triggers on `main`.
 
 Runbook:
 1. Bring `rack-openid@master` up to `rack-openid2@main`.
