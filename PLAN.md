@@ -102,7 +102,8 @@ tag_prefix: "ruby-openid2/"
 
 In order of need:
 
-1. **Config loading:** per-tool path plus legacy path, safe YAML, validation, defaults
+1. **Config loading:** (PR: https://github.com/structuredmerge/structuredmerge-ruby/pull/202,
+   `Ast::Template::ToolConfig`) per-tool path plus legacy path, safe YAML, validation, defaults
    (`kettle_jem_config`, `kettle_jem_config_path`, `validate_kettle_jem_config!`).
 2. **Write/delete planning and reporting:** `WriteIntent`, `FileWorkUnit`, file outcome
    payloads, `TemplatingReport`, stale-file cleanup.
