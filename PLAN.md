@@ -1,0 +1,168 @@
+# kettle-fwd Plan
+
+## Goal
+
+When a gem has been forked and renamed (e.g. `ruby-openid` → `ruby-openid2`), and the two
+later reconverge, one becomes **canonical** and the other becomes a **fwd gem**: a thin
+wrapper that installs and loads the canonical gem.
+
+kettle-fwd scaffolds and maintains fwd gems. It is the second consumer of `ast-template`
+(after `kettle-jem`), so shared templating machinery moves into `ast-template` as needed.
+
+## Decisions
+
+- **Location:** the fwd gem lives in a subdirectory of the canonical repo's default branch:
+  `fwd/<fwd-gem-name>/`. Not a branch, not a separate repo.
+- **Config:** `fwd/<fwd-gem-name>/.structuredmerge/kettle-fwd.yml`
+  (tool config/locks live in `.structuredmerge/`, matching kettle-jem; `.kettle/` is shared state).
+- **Lock:** `fwd/<fwd-gem-name>/.structuredmerge/kettle-fwd.lock`.
+- **Tags:** prefixed for the fwd gem: `<fwd-gem-name>/vX.Y.Z`. The canonical gem keeps `vX.Y.Z`.
+- **Direction-agnostic:** config names which gem is canonical; nothing assumes "non-2 wins".
+- **Minimal fwd gem:** no kettle-jem dev toolchain inside `fwd/<name>/`. Canonical repo CI covers it.
+
+## What a fwd gem contains
+
+- `<fwd>.gemspec`
+  - `add_dependency "<canonical>", "~> <canonical major>.<minor>"`
+  - `post_install_message` (default on, configurable) suggesting:
+    `bundle remove <fwd> && bundle add <canonical>`
+  - `source_code_uri` → `tree/<default-branch>/fwd/<fwd>`
+  - metadata noting the canonical gem
+- `lib/<fwd>.rb` → `require "<canonical entrypoint>"`
+- Require-path shims: one per require path the fwd gem's last real release shipped,
+  **excluding any path the canonical gem also ships** (see Hazards).
+- Executable wrappers for executables the last real release shipped.
+- Optional namespace aliases (`Old = New`), only when namespaces differ.
+- Optional runtime deprecation warning (default off), via
+  `Warning.warn(msg, category: :deprecated)`.
+- `README.md`, `CHANGELOG.md`, `LICENSE*` (copied from canonical), one smoke spec.
+
+## Config sketch
+
+```yaml
+fwd_gem: ruby-openid2
+canonical_gem: ruby-openid
+canonical_requirement: "~> 3.2"
+canonical_entrypoint: openid          # require path
+namespaces: []                        # e.g. [{from: "Omniauth::JWT2", to: "Omniauth::JWT"}]
+require_paths: auto                   # auto = from fwd gem's last real release
+executables: auto
+post_install_message: true
+runtime_warning: false
+tag_prefix: "ruby-openid2/"
+```
+
+## Commands
+
+- `kettle-fwd plan`: dry-run; prints writes, deletes, and diffs.
+- `kettle-fwd apply`: writes files and the lock.
+- `kettle-fwd check`: CI drift check; fails when files differ from the lock.
+
+## Pipeline
+
+1. **Resolve facts:** load config; fetch the fwd gem's last real release from RubyGems
+   (files, executables, require paths); read the canonical gemspec in the repo root
+   (name, version, files, namespace).
+2. **Validate:** no require-path overlap between shims and canonical files; namespace
+   alias targets exist; canonical requirement matches the canonical version.
+3. **Render:** templates via `Ast::Template::TokenApplication` (namespace `KF|`).
+4. **Plan:** `Ast::Template::Strategies` per file:
+   - `accept_template`: shims, `lib/<fwd>.rb`, bin wrappers
+   - `merge`: gemspec, README, CHANGELOG
+   - prune: stale files under `fwd/<fwd>/lib`
+5. **Apply and report:** write, delete, update the lock, and print the report.
+
+## Hazards
+
+1. **Duplicate require paths across gems.** If both gems ship `lib/openid.rb`, which one
+   loads depends on activation order. The fwd gem must only ship paths unique to itself.
+2. **Dependency chains.** Canonical gems must depend on canonical gems
+   (`rack-openid` → `ruby-openid`), never on fwd gems. Migrate leaves first.
+3. **Version ordering.** The canonical release must have a version greater than the fwd gem's
+   last real release, so users on old versions see an upgrade.
+4. **Namespace aliasing.** It doesn't cover deep `require`s (shims do), it changes
+   `Module#name`, and it can clobber the canonical gem when names nest or overlap.
+   Keep it opt-in.
+5. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
+   `fwd/<name>/`. Keep kettle-jem out of `fwd/` until ast-template has an ownership model.
+
+## Extract from kettle-jem into ast-template
+
+In order of need:
+
+1. **Config loading:** per-tool path plus legacy path, safe YAML, validation, defaults
+   (`kettle_jem_config`, `kettle_jem_config_path`, `validate_kettle_jem_config!`).
+2. **Write/delete planning and reporting:** `WriteIntent`, `FileWorkUnit`, file outcome
+   payloads, `TemplatingReport`, stale-file cleanup.
+3. **Lock and checksums:** `TemplateLock`, `TemplateChecksums`, `ChecksumMode`.
+4. **Gemspec facts and merge:** `GemSpecReader`, `gemspec_dependency_records`, and related
+   helpers. These are Ruby-specific; they may belong next to `ruby-merge`/`prism-merge`
+   rather than in ast-template.
+5. **Small helpers:** `classify_namespace`, `RubyGemsResolver`, `DecisionPolicy`.
+6. **Later:** the plugin registry, and a file/region ownership model for multiple templaters.
+
+Rule: kettle-jem behavior must not change during extraction; its specs stay green.
+
+Shared release tooling (not kettle-fwd) also needs: prefixed tags, and building and
+releasing a gem from a subdirectory.
+
+## Validation pairs
+
+Migration order is driven by dependencies: ruby-openid → rack-openid → omniauth-jwt.
+
+### 1. ruby-openid (canonical) / ruby-openid2 (fwd)
+
+State (2026-12-12):
+- RubyGems: `ruby-openid` 2.9.2 (2019), `ruby-openid2` 3.1.0 (2024).
+- Repo `ruby-openid/ruby-openid2` is the live code. `ruby-openid/ruby-openid` redirects to it.
+  `openid/ruby-openid` is archived.
+- Same namespace (`OpenID`). `ruby-openid2` already ships a `lib/ruby-openid.rb` shim.
+
+Runbook:
+1. Rename the repo `ruby-openid2` → `ruby-openid` (keeps stars, issues, history).
+2. Rename the gemspec to `ruby-openid`; keep `lib/ruby-openid2.rb` out of the canonical gem.
+3. Release `ruby-openid` 3.2.0.
+4. `kettle-fwd apply` in `fwd/ruby-openid2/`; release `ruby-openid2` 3.2.0
+   (`~> 3.2`) with tag `ruby-openid2/v3.2.0`.
+
+### 2. rack-openid (canonical) / rack-openid2 (fwd)
+
+State:
+- RubyGems: `rack-openid` 1.4.2 (2014), `rack-openid2` 2.0.3 (2024).
+- `ruby-openid/rack-openid@master` is a stale copy of rack-openid2 (gemspec name is still
+  `rack-openid2`, not kettle-jem templated). `ruby-openid/rack-openid2@main` is current.
+- Same namespace (`Rack::OpenID`).
+
+Runbook:
+1. Bring `rack-openid@master` up to `rack-openid2@main`.
+2. Rename the gem to `rack-openid`; depend on `ruby-openid ~> 3.2`.
+3. Release `rack-openid` 2.1.0.
+4. Add `fwd/rack-openid2/`; release `rack-openid2` 2.1.0. Archive the `rack-openid2` repo
+   with a README pointer.
+
+### 3. omniauth-jwt (canonical) / omniauth-jwt2 (fwd)
+
+State:
+- RubyGems: `omniauth-jwt` 0.0.2 (2013), `omniauth-jwt2` 1.0.1 (2026).
+- `omniauth/omniauth-jwt@main` is already a hand-made fwd gem pointing the *wrong* way
+  (depends on `omniauth-jwt2`, unreleased 0.1.0).
+- Namespaces differ: real code is `Omniauth::JWT2`, with `Omniauth::JWT` as an alias.
+
+Runbook:
+1. Move the code from omniauth-jwt2 into omniauth-jwt; make `Omniauth::JWT` the real module.
+2. Release `omniauth-jwt` 1.1.0.
+3. Add `fwd/omniauth-jwt2/` with namespace alias `Omniauth::JWT2 = Omniauth::JWT`;
+   release `omniauth-jwt2` 1.1.0. Archive the `omniauth-jwt2` repo.
+
+Side note: omniauth's real namespace is `OmniAuth`; a top-level `Omniauth` is odd.
+Fixing that is breaking, so keep it out of this migration.
+
+## Milestones
+
+1. Flip ruby-openid by hand, including a hand-written `fwd/ruby-openid2/`. This is the
+   reference output kettle-fwd must reproduce.
+2. Extract config loading, write/delete planning, and lock into ast-template
+   (kettle-jem specs green).
+3. kettle-fwd `plan`/`apply`/`check` reproduce milestone 1's fwd gem exactly.
+4. rack-openid and omniauth-jwt via kettle-fwd (omniauth-jwt exercises namespace aliases).
+5. Ownership model in ast-template, if kettle-jem and kettle-fwd collide in practice.
