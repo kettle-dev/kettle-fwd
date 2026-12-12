@@ -90,7 +90,10 @@ tag_prefix: "ruby-openid2/"
    `rexml`, and a `CGI.parse` replacement on Ruby 4.0). `kettle-fwd check` should do this.
 7. **Unreleased canonical deps.** Downstream flips must test against unreleased canonical
    gems (nomono sibling paths) and must not commit lockfiles with local paths.
-8. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
+8. **Re-templating can undo flip edits.** kettle-jem 8.0.2 dropped ruby-openid's README note,
+   guessed `sig/<gem name>.rbs` instead of the entrypoint path, and committed a lockfile with a
+   local-build checksum. Diff every retemplate against the flip commit.
+9. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
    `fwd/<name>/`. Keep kettle-jem out of `fwd/` until ast-template has an ownership model.
 
 ## Extract from kettle-jem into ast-template
@@ -153,6 +156,13 @@ Runbook:
 3. Release `rack-openid` 2.1.0.
 4. Add `fwd/rack-openid2/`; release `rack-openid2` 2.1.0. Archive the `rack-openid2` repo
    with a README pointer.
+
+### 2b. rots (dev dependency of rack-openid)
+
+`rots` (ruby-openid org, the test OpenID server) depends on `ruby-openid2 ~> 3.1`. Until it
+depends on `ruby-openid ~> 3.2`, rack-openid's test bundle loads both `ruby-openid` and
+`ruby-openid2`, which both ship `lib/openid.rb` (Hazard 1). Release a rots update before or
+with rack-openid 2.1.0.
 
 ### 3. omniauth-jwt (canonical) / omniauth-jwt2 (fwd)
 
