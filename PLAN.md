@@ -185,6 +185,15 @@ Runbook:
 Side note: omniauth's real namespace is `OmniAuth`; a top-level `Omniauth` is odd.
 Fixing that is breaking, so keep it out of this migration.
 
+### Re-template guard (kettle-jem versions)
+
+- kettle-jem 8.0.3: fixes the license-link and RBS-path bugs found in the ruby-openid flip.
+- https://github.com/structuredmerge/structuredmerge-ruby/pull/201 (merged) declares `nomono`
+  in `Appraisal.root.gemfile` ungated; nomono needs Ruby >= 3.2, so Ruby 2.7-3.1 lanes fail to
+  resolve. https://github.com/structuredmerge/structuredmerge-ruby/pull/204 gates it.
+- ruby-openid, rack-openid and rots run Ruby 2.7-3.1 lanes: only re-template them with a
+  kettle-jem release that includes #204 (not one with #201 alone).
+
 ## Milestones
 
 1. Flip ruby-openid by hand, including a hand-written `fwd/ruby-openid2/`. This is the
