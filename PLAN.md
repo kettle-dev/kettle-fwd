@@ -83,7 +83,12 @@ tag_prefix: "ruby-openid2/"
 4. **Namespace aliasing.** It doesn't cover deep `require`s (shims do), it changes
    `Module#name`, and it can clobber the canonical gem when names nest or overlap.
    Keep it opt-in.
-5. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
+5. **"Best code" must win.** Before flipping, check every branch, open PR, and the upstream
+   for work missing from the branch being made canonical.
+6. **Clean-install check.** Build both gems and install them into an empty gem home on the
+   newest Ruby. The test bundle hides missing runtime deps (ruby-openid needed `logger`,
+   `rexml`, and a `CGI.parse` replacement on Ruby 4.0). `kettle-fwd check` should do this.
+7. **Two templaters, one repo.** kettle-jem templates the canonical root; kettle-fwd owns
    `fwd/<name>/`. Keep kettle-jem out of `fwd/` until ast-template has an ownership model.
 
 ## Extract from kettle-jem into ast-template
@@ -117,6 +122,9 @@ State (2026-12-12):
 - Repo `ruby-openid/ruby-openid2` is the live code. `ruby-openid/ruby-openid` redirects to it.
   `openid/ruby-openid` is archived.
 - Same namespace (`OpenID`). `ruby-openid2` already ships a `lib/ruby-openid.rb` shim.
+
+Status: repo renamed to `ruby-openid/ruby-openid` (done). Draft PR:
+https://github.com/ruby-openid/ruby-openid/pull/70 (rename, `fwd/ruby-openid2/`, Ruby 4.0 fix).
 
 Runbook:
 1. Rename the repo `ruby-openid2` → `ruby-openid` (keeps stars, issues, history).
