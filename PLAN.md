@@ -13,9 +13,11 @@ kettle-fwd scaffolds and maintains fwd gems. It is the second consumer of `ast-t
 
 - **Location:** the fwd gem lives in a subdirectory of the canonical repo's default branch:
   `fwd/<fwd-gem-name>/`. Not a branch, not a separate repo.
-- **Config:** `fwd/<fwd-gem-name>/.kettle/fwd.yml`. kettle-fwd is part of kettle-dev, not
-  StructuredMerge, so its files live in `.kettle/`, not `.structuredmerge/`.
-- **Lock:** `fwd/<fwd-gem-name>/.kettle/fwd.lock`.
+- **Config:** canonical repo root `.kettle/fwd.yml`, with a `fwd:` map (one entry per
+  `fwd/<name>/` gem). The parent owns its forwarders; nested gems carry no tool config.
+  Canonical gem name/entrypoint come from the root gemspec. kettle-fwd is part of kettle-dev,
+  not StructuredMerge, so its files live in `.kettle/`, not `.structuredmerge/`.
+- **Lock:** canonical repo root `.kettle/fwd.lock`.
 - **Tags:** prefixed for the fwd gem: `<fwd-gem-name>/vX.Y.Z`. The canonical gem keeps `vX.Y.Z`.
 - **Direction-agnostic:** config names which gem is canonical; nothing assumes "non-2 wins".
 - **Minimal fwd gem:** no kettle-jem dev toolchain inside `fwd/<name>/`. Canonical repo CI covers it.
