@@ -1,0 +1,6 @@
+# frozen_string_literal: true
+
+# {KF|FWD_GEM} forwards to the canonical {KF|CANONICAL_GEM} gem.
+# Prefer: bundle remove {KF|FWD_GEM} && bundle add {KF|CANONICAL_GEM}
+require "{KF|CANONICAL_ENTRYPOINT}"
+{KF|ALIASES}

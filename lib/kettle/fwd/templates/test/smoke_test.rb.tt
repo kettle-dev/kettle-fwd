@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+# Run from the repo root: ruby -Ilib -Ifwd/{KF|FWD_GEM}/lib fwd/{KF|FWD_GEM}/test/smoke_test.rb
+require "minitest/autorun"
+require "{KF|FWD_GEM}"
+
+class {KF|TEST_CLASS}SmokeTest < Minitest::Test
+  ROOT = File.expand_path("../../..", __dir__)
+
+  def fwd_spec
+    Gem::Specification.load(File.expand_path("../{KF|FWD_GEM}.gemspec", __dir__))
+  end
+
+  def canonical_spec
+    Gem::Specification.load(File.join(ROOT, "{KF|CANONICAL_GEM}.gemspec"))
+  end
+
+  def test_require_loads_canonical_entrypoint
+    assert($LOADED_FEATURES.any? { |path| path.end_with?("/{KF|CANONICAL_ENTRYPOINT}.rb") })
+  end
+
+  def test_gemspec_depends_on_canonical_gem
+    dep = fwd_spec.runtime_dependencies.find { |d| d.name == "{KF|CANONICAL_GEM}" }
+
+    assert dep
+    assert dep.requirement.satisfied_by?(canonical_spec.version)
+    assert_equal ["{KF|CANONICAL_GEM}"], fwd_spec.runtime_dependencies.map(&:name)
+  end
+
+  def test_ships_no_paths_owned_by_canonical_gem
+    overlap = fwd_spec.files.grep(%r{\Alib/}).select { |path| File.exist?(File.join(ROOT, path)) }
+
+    assert_empty overlap
+  end
+end

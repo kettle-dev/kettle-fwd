@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+# Thin wrapper gem: {KF|FWD_GEM} forwards to the canonical {KF|CANONICAL_GEM} gem.
+# Built from fwd/{KF|FWD_GEM}/ in the {KF|CANONICAL_GEM} repository.
+
+Gem::Specification.new do |spec|
+  spec.name = "{KF|FWD_GEM}"
+  spec.version = "{KF|VERSION}"
+  spec.authors = {KF|AUTHORS}
+  spec.email = {KF|EMAIL}
+
+  spec.summary = "{KF|EMOJI}Wrapper for {KF|CANONICAL_GEM}. Use {KF|CANONICAL_GEM} directly."
+  spec.description = "{KF|FWD_GEM} was a fork of {KF|CANONICAL_GEM}. The fork has been merged back, " \
+    "and {KF|CANONICAL_GEM} is canonical again. This gem only depends on {KF|CANONICAL_GEM} and " \
+    "keeps `require \"{KF|FWD_GEM}\"` working."
+  spec.homepage = "{KF|HOMEPAGE}"
+  spec.licenses = {KF|LICENSES}
+  spec.required_ruby_version = "{KF|REQUIRED_RUBY}"
+
+  # Signing is optional; see the root gemspec for details.
+  unless ENV.include?("SKIP_GEM_SIGNING")
+    user_cert = File.join(__dir__, "..", "..", "certs", "#{ENV.fetch("GEM_CERT_USER", ENV["USER"])}.pem")
+    if File.exist?(user_cert)
+      spec.cert_chain = [user_cert]
+      if $PROGRAM_NAME.end_with?("gem") && ARGV[0] == "build"
+        spec.signing_key = File.join(Gem.user_home, ".ssh", "gem-private_key.pem")
+      end
+    end
+  end
+
+  tree = "#{spec.homepage}/tree/{KF|TAG_PREFIX}v#{spec.version}/fwd/{KF|FWD_GEM}"
+  spec.metadata["homepage_uri"] = spec.homepage
+  spec.metadata["source_code_uri"] = tree
+  spec.metadata["changelog_uri"] = "#{tree}/CHANGELOG.md"
+  spec.metadata["bug_tracker_uri"] = "#{spec.homepage}/issues"
+  spec.metadata["canonical_gem"] = "{KF|CANONICAL_GEM}"
+  spec.metadata["rubygems_mfa_required"] = "true"
+
+  spec.files = %w[
+{KF|PACKAGE_FILES}
+  ]
+  spec.require_paths = ["lib"]
+
+  spec.add_dependency("{KF|CANONICAL_GEM}", "{KF|CANONICAL_REQUIREMENT}")
+{KF|POST_INSTALL}end
