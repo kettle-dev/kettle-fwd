@@ -142,8 +142,7 @@ project_emoji: ""
 # JRuby runtime is installed. Do not hand-edit a shared lockfile for JRuby.
 engines:
   - ruby
-  - jruby
-  - truffleruby
+
 
 # List the OS platforms this project's CI exercises. kettle-jem uses this to
 # generate the current.yml OS matrix and the README platform tier table.
@@ -164,14 +163,14 @@ ruby:
   # test/development dependency assumptions. This is intentionally separate
   # from the gemspec required_ruby_version, which describes the published
   # runtime contract. Effective CI minimum is max(gemspec minimum, this value).
-  test_minimum: "3.2.0"
+  test_minimum: "4.0.0"
 
 # RubyGems packaging/runtime shape.
 rubygems:
   # Published runtime Ruby floor used for generated gemspec metadata and README
   # compatibility text. Omit this to derive the value from the gemspec.
   # ENV override: KJ_MIN_RUBY
-  min_ruby: "3.2.0"
+  min_ruby: "4.0.0"
   # VersionGem loading pattern.
   # auto      - preserve an existing lib/<entrypoint>/version_gem.rb dedicated
   #             entrypoint; otherwise use the inline main-entrypoint pattern

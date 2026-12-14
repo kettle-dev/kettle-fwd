@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.description = "💎 This initial release is a package scaffold for a future Kettle family component. It currently exposes no runtime behavior; functionality will arrive in a later release."
   spec.homepage = "https://github.com/kettle-dev/kettle-fwd"
   spec.licenses = ["MIT"]
-  spec.required_ruby_version = ">= 3.2.0"
+  spec.required_ruby_version = ">= 4.0.0"
 
   # Linux distros often package gems and securely certify them independent
   #   of the official RubyGem certification process. Allowed via ENV["SKIP_GEM_SIGNING"]
@@ -99,7 +99,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   # Utilities
-  spec.add_dependency("ast-template", "~> 8.0", ">= 8.0.3")             # ruby >= 3.2.0
+  spec.add_dependency("ast-template", "~> 8.0", ">= 8.0.3")             # ruby >= 4.0.0
   spec.add_dependency("version_gem", "~> 1.1", ">= 1.1.17")              # ruby >= 2.2.0
 
   # NOTE: It is preferable to list development dependencies in the gemspec due to increased
