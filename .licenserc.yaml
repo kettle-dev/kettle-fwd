@@ -9,7 +9,3 @@ dependency:
     - name: "simplecov-rcov"
       version: "0.3.7"
       license: "MIT"
-    # citrus publishes no license metadata; upstream (mjackson/citrus) is MIT.
-    - name: "citrus"
-      version: "3.0.2"
-      license: "MIT"
