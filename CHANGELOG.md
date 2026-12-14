@@ -20,6 +20,12 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- `kettle-fwd plan|apply|check` generates thin forwarding gems into `fwd/<name>/` of a canonical gem repo, configured by a `fwd:` map in the repo root `.kettle/fwd.yml`; `check` exits 1 on drift, the CHANGELOG is create-only, and extra files are reported but never deleted.
+
+- Generated fwd gems get an optional (default on) post-install message to switch to the canonical gem, optional namespace aliases, a smoke test, README, and license copies.
+
+- Runtime dependency on `ast-template` (`~> 8.0, >= 8.0.3`).
+
 ### Changed
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
@@ -29,6 +35,8 @@ Please file a bug if you notice a violation of semantic versioning.
   - documentation (2)
   - other (5)
   - workflows (2)
+
+- Require Ruby >= 4.0 (ast-template floor); CI tests MRI only.
 
 ### Deprecated
 

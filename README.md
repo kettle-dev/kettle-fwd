@@ -16,7 +16,12 @@
 
 ## 🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"/></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"/></a>
 
-This initial release reserves the `kettle-fwd` package as a scaffold for a future Kettle family component. It currently exposes no runtime API.
+`kettle-fwd` generates thin forwarding ("fwd") gems. A fwd gem has no code of its own:
+it depends on a canonical gem, keeps the old `require` working, and (by default) tells
+users to switch with `bundle remove <fwd> && bundle add <canonical>`.
+
+Use it when a gem was renamed, or a fork was merged back. The fwd gem lives in
+`fwd/<fwd-gem>/` inside the canonical gem's repo and is released from there.
 
 ## ✨ Installation
 
@@ -34,9 +39,38 @@ gem install kettle-fwd
 
 ## ⚙️ Configuration
 
+Configure fwd gems in the canonical repo's root `.kettle/fwd.yml`, one entry per fwd gem
+under `fwd:`. The canonical gem's name, version, homepage, licenses, and Ruby floor come
+from the root gemspec.
+
+```yaml
+fwd:
+  ruby-openid2:
+    authors: ["Peter H. Boling"]   # default: canonical gem's authors
+    canonical_namespace: OpenID    # README note; optional
+    canonical_requirement: "~> 3.2" # default: ~> MAJOR.MINOR of the canonical version
+    canonical_entrypoint: ruby-openid # default: canonical gem name
+    post_install_message: true     # default: true
+    tag_prefix: "ruby-openid2/"    # default: "<fwd-gem>/"
+    namespaces:                    # optional constant aliases
+      - {from: "OldName", to: "OpenID"}
+```
+
+Users can silence the post-install message with `<FWD_GEM>_NO_POST_INSTALL_MESSAGE=1`
+(e.g. `RUBY_OPENID2_NO_POST_INSTALL_MESSAGE=1`).
+
 ## 🔧 Basic Usage
 
-This release contains the package scaffold only; there is no runtime API yet. Functionality will be added in a future release.
+Run from the canonical gem's repo root (or pass `--root DIR`):
+
+```console
+kettle-fwd plan   # show what would be created, updated, or is extra
+kettle-fwd apply  # write fwd/<fwd-gem>/
+kettle-fwd check  # exit 1 if fwd/<fwd-gem>/ has drifted (use in CI)
+```
+
+`apply` overwrites generated files, creates `CHANGELOG.md` only if missing, and never
+deletes files: extra files in `fwd/<fwd-gem>/` are reported for you to handle.
 
 ## 🦷 FLOSS Funding
 
