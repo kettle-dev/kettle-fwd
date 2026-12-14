@@ -1,0 +1,9 @@
+# Changelog
+
+## [{KF|VERSION}] - Unreleased
+
+### Changed
+
+- `{KF|FWD_GEM}` is now a thin wrapper that depends on `{KF|CANONICAL_GEM} {KF|CANONICAL_REQUIREMENT}`,
+  which is canonical again. Releases before {KF|VERSION} contain the full library;
+  see the `{KF|CANONICAL_GEM}` changelog for that history.

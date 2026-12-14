@@ -1,0 +1,19 @@
+# {KF|EMOJI}{KF|FWD_GEM} (wrapper)
+
+`{KF|FWD_GEM}` was a fork of [`{KF|CANONICAL_GEM}`]({KF|HOMEPAGE}).
+The fork has been merged back, and `{KF|CANONICAL_GEM}` is the canonical gem again.
+
+From {KF|VERSION} on, this gem contains no code. It depends on `{KF|CANONICAL_GEM}` and keeps
+`require "{KF|FWD_GEM}"` working.
+
+## Switch to {KF|CANONICAL_GEM}
+
+```console
+bundle remove {KF|FWD_GEM} && bundle add {KF|CANONICAL_GEM}
+```
+
+{KF|NAMESPACE_NOTE}
+
+## License
+
+Same as `{KF|CANONICAL_GEM}`: {KF|LICENSE_LINKS}.

@@ -1,0 +1,8 @@
+
+  unless ENV.include?("{KF|ENV_PREFIX}_NO_POST_INSTALL_MESSAGE")
+    spec.post_install_message = <<~MSG
+      {KF|FWD_GEM} is now only a wrapper around {KF|CANONICAL_GEM}, which is canonical again.
+      Switch with: bundle remove {KF|FWD_GEM} && bundle add {KF|CANONICAL_GEM}
+      No code changes are needed.
+    MSG
+  end
