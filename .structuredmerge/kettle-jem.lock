@@ -10,10 +10,12 @@ template_state:
     kettle-jem/template:
     - ".git-hooks/commit-msg"
     - ".git-hooks/prepare-commit-msg"
+    - ".github/COPILOT_INSTRUCTIONS.md"
     - ".github/copilot_instructions.md"
     - ".github/workflows/dep-heads.yml"
     - ".github/workflows/heads.yml"
     - ".idea/.gitignore"
+    - ".licenserc.yaml"
     - ".rubocop_gradual.lock"
     - Appraisal.root.gemfile
     - Appraisals

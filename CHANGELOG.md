@@ -24,10 +24,10 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
 
-- [kc] kettle-jem/template: updated 19 project files since the last release:
+- [kc] kettle-jem/template: updated 21 project files since the last release:
   - dependencies (9)
   - documentation (2)
-  - other (6)
+  - other (8)
   - workflows (2)
 
 ### Deprecated
