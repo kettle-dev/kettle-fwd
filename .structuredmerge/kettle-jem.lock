@@ -2,7 +2,7 @@
 version: 1
 template_state:
   version: 8.0.5
-  applied_at: '2026-12-14'
+  applied_at: '2026-12-15'
   changelog_replay:
     last_entry_key: kettle-jem-template-20261213-002
     last_entry_date: '2026-12-13'
@@ -10,7 +10,6 @@ template_state:
     kettle-jem/template:
     - ".git-hooks/commit-msg"
     - ".git-hooks/prepare-commit-msg"
-    - ".github/COPILOT_INSTRUCTIONS.md"
     - ".github/copilot_instructions.md"
     - ".github/workflows/dep-heads.yml"
     - ".github/workflows/heads.yml"
@@ -472,8 +471,8 @@ files:
   ".licenserc.yaml":
     recipe: template_source_application_licenserc_yaml
     action: write
-    dest_sha256: b8afedfeff9e9e1727b99bdbf8370533862b41972e3165897bfc9eb7f9a02d8f
-    input_fingerprint: abe6137604b3336dd2a64b386d98bffff735a4ace20a04ea4d45feb532fb7d78
+    dest_sha256: 44d5d0319c204c9add642bd8a4f7b1df88b559b29fa865a2445d3fae1bd70c5b
+    input_fingerprint: 2dc2c97b0b0aed57bbc022687098043b5c4e5b4cb2e5cf18061b75ffec28cb18
     template_sources:
     - ".licenserc.yaml.example"
   ".opencollective.yml":

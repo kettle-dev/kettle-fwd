@@ -9,3 +9,6 @@ dependency:
     - name: "simplecov-rcov"
       version: "0.3.7"
       license: "MIT"
+    - name: "citrus"
+      version: "3.0.2"
+      license: "MIT"
