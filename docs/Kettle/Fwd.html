@@ -156,14 +156,24 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/kettle/fwd.rb<span class="defines">,<br>
-  lib/kettle/fwd/version.rb</span>
+  lib/kettle/fwd/cli.rb,<br> lib/kettle/fwd/plan.rb,<br> lib/kettle/fwd/config.rb,<br> lib/kettle/fwd/version.rb,<br> lib/kettle/fwd/canonical.rb,<br> lib/kettle/fwd/generator.rb</span>
 
 </dd>
   </dl>
   
 </div>
 
-<h2>Defined Under Namespace</h2>
+<h2>Overview</h2><div class="docstring">
+  <div class="discussion">
+    <p>Generates thin forwarding (“fwd”) gems into fwd/<name>/ of a canonical gem's repo.</name></p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><h2>Defined Under Namespace</h2>
 <p class="children">
   
     
@@ -171,7 +181,7 @@
     
   
     
-      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Fwd/Error.html" title="Kettle::Fwd::Error (class)">Error</a></span>
+      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Fwd/CLI.html" title="Kettle::Fwd::CLI (class)">CLI</a></span>, <span class='object_link'><a href="Fwd/Canonical.html" title="Kettle::Fwd::Canonical (class)">Canonical</a></span>, <span class='object_link'><a href="Fwd/Config.html" title="Kettle::Fwd::Config (class)">Config</a></span>, <span class='object_link'><a href="Fwd/Error.html" title="Kettle::Fwd::Error (class)">Error</a></span>, <span class='object_link'><a href="Fwd/Generator.html" title="Kettle::Fwd::Generator (class)">Generator</a></span>, <span class='object_link'><a href="Fwd/Plan.html" title="Kettle::Fwd::Plan (class)">Plan</a></span>
     
   
 </p>
@@ -183,6 +193,11 @@
     </h2>
 
     <dl class="constants">
+      
+        <dt id="CONFIG_PATH-constant" class="">CONFIG_PATH =
+          
+        </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>.kettle/fwd.yml</span><span class='tstring_end'>&quot;</span></span></pre></dd>
       
         <dt id="VERSION-constant" class="">VERSION =
           <div class="docstring">

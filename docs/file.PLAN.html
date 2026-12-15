@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>
+  File: PLAN
+  
+    &mdash; Documentation by YARD 0.9.47
+  
+</title>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+  <link rel="stylesheet" href="css/style.css" type="text/css">
+
+  <link rel="stylesheet" href="css/common.css" type="text/css">
+
+  <link rel="stylesheet" href="css/yard_galtzo.css" type="text/css">
+
+<script type="text/javascript">
+  pathId = "PLAN";
+  relpath = '';
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="js/app.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="js/yard_galtzo.js"></script>
+
+
+  </head>
+  <body class="yard-galtzo-page">
+    <div id="main_progress" aria-hidden="true"></div>
+
+    <header class="yard-galtzo-header" role="banner">
+  <div class="yard-galtzo-header-bar">
+    <a class="yard-galtzo-wordmark" href="https://galtzo.com">
+      <span class="yard-galtzo-wordmark-mark" aria-hidden="true">G</span>
+      <span>Galtzo FLOSS</span>
+    </a>
+
+    <button type="button" class="yard-galtzo-menu-toggle" aria-expanded="false" aria-controls="yard-galtzo-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="yard-galtzo-icon-open" d="M4 7h16M4 12h16M4 17h16"/><path class="yard-galtzo-icon-close" d="M6 6l12 12M18 6L6 18"/></g></svg>
+    </button>
+
+    <div class="yard-galtzo-menu" id="yard-galtzo-menu">
+      <nav class="yard-galtzo-nav" aria-label="Galtzo navigation">
+        
+          <a
+            href="https://galtzo.com"
+            class=""
+            
+          >Galtzo</a>
+        
+          <a
+            href="index.html"
+            class="is-active"
+            aria-current="page"
+          >Docs</a>
+        
+          <a
+            href="https://github.com/galtzo-floss"
+            class=""
+            
+          >GitHub</a>
+        
+          <a
+            href="https://rubygems.org/profiles/pboling"
+            class=""
+            
+          >RubyGems</a>
+        
+          <a
+            href="https://discord.gg/3qme4XHNKN"
+            class=""
+            
+          >Discord</a>
+        
+      </nav>
+
+      <div class="yard-galtzo-theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="yard-galtzo-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+</header>
+
+
+    <div class="yard-galtzo-workspace">
+      <div class="nav_wrap">
+        <iframe id="nav" title="Documentation navigation" src="file_list.html?1"></iframe>
+        <div id="resizer"></div>
+      </div>
+
+      <div id="main" tabindex="-1">
+        <div id="header">
+          <div id="menu">
+  
+    <a href="_index.html">Index</a> &raquo; 
+    <span class="title">File: PLAN</span>
+  
+</div>
+
+          <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="class_list.html">
+
+        <svg width="24" height="24">
+          <rect x="0" y="4" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="12" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="20" width="24" height="4" rx="1" ry="1"></rect>
+        </svg>
+    </a>
+  
+</div>
+          <div class="clear"></div>
+        </div>
+
+        <div id="content"><div id='filecontents'><h1 id="kettle-fwd-plan">kettle-fwd Plan</h1>
+
+<h2 id="goal">Goal</h2>
+
+<p>When a gem has been forked and renamed (e.g. <code>ruby-openid</code> → <code>ruby-openid2</code>), and the two<br>
+later reconverge, one becomes <strong>canonical</strong> and the other becomes a <strong>fwd gem</strong>: a thin<br>
+wrapper that installs and loads the canonical gem.</p>
+
+<p>kettle-fwd scaffolds and maintains fwd gems. It is the second consumer of <code>ast-template</code><br>
+(after <code>kettle-jem</code>), so shared templating machinery moves into <code>ast-template</code> as needed.</p>
+
+<h2 id="decisions">Decisions</h2>
+
+<ul>
+  <li>
+<strong>Location:</strong> the fwd gem lives in a subdirectory of the canonical repo’s default branch:<br>
+<code>fwd/&lt;fwd-gem-name&gt;/</code>. Not a branch, not a separate repo.</li>
+  <li>
+<strong>Config:</strong> canonical repo root <code>.kettle/fwd.yml</code>, with a <code>fwd:</code> map (one entry per<br>
+<code>fwd/&lt;name&gt;/</code> gem). The parent owns its forwarders; nested gems carry no tool config.<br>
+Canonical gem name/entrypoint come from the root gemspec. kettle-fwd is part of kettle-dev,<br>
+not StructuredMerge, so its files live in <code>.kettle/</code>, not <code>.structuredmerge/</code>.</li>
+  <li>
+<strong>Lock:</strong> canonical repo root <code>.kettle/fwd.lock</code>.</li>
+  <li>
+<strong>Tags:</strong> prefixed for the fwd gem: <code>&lt;fwd-gem-name&gt;/vX.Y.Z</code>. The canonical gem keeps <code>vX.Y.Z</code>.</li>
+  <li>
+<strong>Direction-agnostic:</strong> config names which gem is canonical; nothing assumes “non-2 wins”.</li>
+  <li>
+<strong>Minimal fwd gem:</strong> no kettle-jem dev toolchain inside <code>fwd/&lt;name&gt;/</code>. Canonical repo CI covers it.</li>
+</ul>
+
+<h2 id="what-a-fwd-gem-contains">What a fwd gem contains</h2>
+
+<ul>
+  <li>
+<code>&lt;fwd&gt;.gemspec</code>
+    <ul>
+      <li><code>add_dependency "&lt;canonical&gt;", "~&gt; &lt;canonical major&gt;.&lt;minor&gt;"</code></li>
+      <li>
+<code>post_install_message</code> (default on, configurable) suggesting:<br>
+<code>bundle remove &lt;fwd&gt; &amp;&amp; bundle add &lt;canonical&gt;</code>
+</li>
+      <li>
+<code>source_code_uri</code> → <code>tree/&lt;default-branch&gt;/fwd/&lt;fwd&gt;</code>
+</li>
+      <li>metadata noting the canonical gem</li>
+    </ul>
+  </li>
+  <li>
+<code>lib/&lt;fwd&gt;.rb</code> → <code>require "&lt;canonical entrypoint&gt;"</code>
+</li>
+  <li>Require-path shims: one per require path the fwd gem’s last real release shipped,<br>
+<strong>excluding any path the canonical gem also ships</strong> (see Hazards).</li>
+  <li>Executable wrappers for executables the last real release shipped.</li>
+  <li>Optional namespace aliases (<code>Old = New</code>), only when namespaces differ.</li>
+  <li>Optional runtime deprecation warning (default off), via<br>
+<code>Warning.warn(msg, category: :deprecated)</code>.</li>
+  <li>
+<code>README.md</code>, <code>CHANGELOG.md</code>, <code>LICENSE*</code> (copied from canonical), one smoke spec.</li>
+</ul>
+
+<h2 id="config-sketch">Config sketch</h2>
+
+<pre class="code language-yaml"><code class="language-yaml">fwd_gem: ruby-openid2
+canonical_gem: ruby-openid
+canonical_requirement: &quot;~&gt; 3.2&quot;
+canonical_entrypoint: openid          # require path
+namespaces: []                        # e.g. [{from: &quot;Omniauth::JWT2&quot;, to: &quot;Omniauth::JWT&quot;}]
+require_paths: auto                   # auto = from fwd gem&#39;s last real release
+executables: auto
+post_install_message: true
+runtime_warning: false
+tag_prefix: &quot;ruby-openid2/&quot;
+</code></pre>
+
+<h2 id="commands">Commands</h2>
+
+<ul>
+  <li>
+<code>kettle-fwd plan</code>: dry-run; prints writes, deletes, and diffs.</li>
+  <li>
+<code>kettle-fwd apply</code>: writes files and the lock.</li>
+  <li>
+<code>kettle-fwd check</code>: CI drift check; fails when files differ from the lock.</li>
+</ul>
+
+<h2 id="pipeline">Pipeline</h2>
+
+<ol>
+  <li>
+<strong>Resolve facts:</strong> load config; fetch the fwd gem’s last real release from RubyGems<br>
+(files, executables, require paths); read the canonical gemspec in the repo root<br>
+(name, version, files, namespace).</li>
+  <li>
+<strong>Validate:</strong> no require-path overlap between shims and canonical files; namespace<br>
+alias targets exist; canonical requirement matches the canonical version.</li>
+  <li>
+<strong>Render:</strong> templates via <code>Ast::Template::TokenApplication</code> (namespace <code>KF|</code>).</li>
+  <li>
+<strong>Plan:</strong> <code>Ast::Template::Strategies</code> per file:
+    <ul>
+      <li>
+<code>accept_template</code>: shims, <code>lib/&lt;fwd&gt;.rb</code>, bin wrappers</li>
+      <li>
+<code>merge</code>: gemspec, README, CHANGELOG</li>
+      <li>prune: stale files under <code>fwd/&lt;fwd&gt;/lib</code>
+</li>
+    </ul>
+  </li>
+  <li>
+<strong>Apply and report:</strong> write, delete, update the lock, and print the report.</li>
+</ol>
+
+<h2 id="hazards">Hazards</h2>
+
+<ol>
+  <li>
+<strong>Duplicate require paths across gems.</strong> If both gems ship <code>lib/openid.rb</code>, which one<br>
+loads depends on activation order. The fwd gem must only ship paths unique to itself.</li>
+  <li>
+<strong>Dependency chains.</strong> Canonical gems must depend on canonical gems<br>
+(<code>rack-openid</code> → <code>ruby-openid</code>), never on fwd gems. Migrate leaves first.</li>
+  <li>
+<strong>Version ordering.</strong> The canonical release must have a version greater than the fwd gem’s<br>
+last real release, so users on old versions see an upgrade.</li>
+  <li>
+<strong>Namespace aliasing.</strong> It doesn’t cover deep <code>require</code>s (shims do), it changes<br>
+<code>Module#name</code>, and it can clobber the canonical gem when names nest or overlap.<br>
+Keep it opt-in.</li>
+  <li>
+<strong>“Best code” must win.</strong> Before flipping, check every branch, open PR, and the upstream<br>
+for work missing from the branch being made canonical.</li>
+  <li>
+<strong>Clean-install check.</strong> Build both gems and install them into an empty gem home on the<br>
+newest Ruby. The test bundle hides missing runtime deps (ruby-openid needed <code>logger</code>,<br>
+<code>rexml</code>, and a <code>CGI.parse</code> replacement on Ruby 4.0). <code>kettle-fwd check</code> should do this.</li>
+  <li>
+<strong>Unreleased canonical deps.</strong> Downstream flips must test against unreleased canonical<br>
+gems (nomono sibling paths) and must not commit lockfiles with local paths.</li>
+  <li>
+<strong>Re-templating can undo flip edits.</strong> kettle-jem 8.0.2 dropped ruby-openid’s README note,<br>
+guessed <code>sig/&lt;gem name&gt;.rbs</code> instead of the entrypoint path, and committed a lockfile with a<br>
+local-build checksum. Diff every retemplate against the flip commit.</li>
+  <li>
+<strong>README is template-managed.</strong> Only <code>Synopsis</code>, <code>Configuration</code>, and <code>Basic Usage</code> survive<br>
+kettle-jem; put migration notes in Synopsis.</li>
+  <li>
+<strong>Two templaters, one repo.</strong> kettle-jem templates the canonical root; kettle-fwd owns<br>
+   <code>fwd/&lt;name&gt;/</code>. Keep kettle-jem out of <code>fwd/</code> until ast-template has an ownership model.</li>
+</ol>
+
+<h2 id="extract-from-kettle-jem-into-ast-template">Extract from kettle-jem into ast-template</h2>
+
+<p>In order of need:</p>
+
+<ol>
+  <li>
+<strong>Config loading:</strong> (done: #202 + #203, ships in ast-template 8.0.3 / kettle-jem 8.0.4;<br>
+PR: https://github.com/structuredmerge/structuredmerge-ruby/pull/202,<br>
+<code>Ast::Template::ToolConfig</code>) per-tool path plus legacy path, safe YAML, validation, defaults<br>
+(<code>kettle_jem_config</code>, <code>kettle_jem_config_path</code>, <code>validate_kettle_jem_config!</code>).</li>
+  <li>
+<strong>Write/delete planning and reporting:</strong> <code>WriteIntent</code>, <code>FileWorkUnit</code>, file outcome<br>
+payloads, <code>TemplatingReport</code>, stale-file cleanup.</li>
+  <li>
+<strong>Lock and checksums:</strong> <code>TemplateLock</code>, <code>TemplateChecksums</code>, <code>ChecksumMode</code>.</li>
+  <li>
+<strong>Gemspec facts and merge:</strong> <code>GemSpecReader</code>, <code>gemspec_dependency_records</code>, and related<br>
+helpers. These are Ruby-specific; they may belong next to <code>ruby-merge</code>/<code>prism-merge</code><br>
+rather than in ast-template.</li>
+  <li>
+<strong>Small helpers:</strong> <code>classify_namespace</code>, <code>RubyGemsResolver</code>, <code>DecisionPolicy</code>.</li>
+  <li>
+<strong>Later:</strong> the plugin registry, and a file/region ownership model for multiple templaters.</li>
+</ol>
+
+<p>Rule: kettle-jem behavior must not change during extraction; its specs stay green.</p>
+
+<p>Shared release tooling (not kettle-fwd) also needs: prefixed tags, and building and<br>
+releasing a gem from a subdirectory.</p>
+
+<h2 id="validation-pairs">Validation pairs</h2>
+
+<p>Migration order is driven by dependencies: ruby-openid → rack-openid → omniauth-jwt.</p>
+
+<h3 id="1-ruby-openid-canonical--ruby-openid2-fwd">1. ruby-openid (canonical) / ruby-openid2 (fwd)</h3>
+
+<p>State (2026-12-12):</p>
+<ul>
+  <li>RubyGems: <code>ruby-openid</code> 2.9.2 (2019), <code>ruby-openid2</code> 3.1.0 (2024).</li>
+  <li>Repo <code>ruby-openid/ruby-openid2</code> is the live code. <code>ruby-openid/ruby-openid</code> redirects to it.<br>
+<code>openid/ruby-openid</code> is archived.</li>
+  <li>Same namespace (<code>OpenID</code>). <code>ruby-openid2</code> already ships a <code>lib/ruby-openid.rb</code> shim.</li>
+</ul>
+
+<p>Status: repo renamed to <code>ruby-openid/ruby-openid</code> (done). Draft PR:<br>
+https://github.com/ruby-openid/ruby-openid/pull/70 (rename, <code>fwd/ruby-openid2/</code>, Ruby 4.0 fix).</p>
+
+<p>Runbook:</p>
+<ol>
+  <li>Rename the repo <code>ruby-openid2</code> → <code>ruby-openid</code> (keeps stars, issues, history).</li>
+  <li>Rename the gemspec to <code>ruby-openid</code>; keep <code>lib/ruby-openid2.rb</code> out of the canonical gem.</li>
+  <li>Release <code>ruby-openid</code> 3.2.0.</li>
+  <li>
+<code>kettle-fwd apply</code> in <code>fwd/ruby-openid2/</code>; release <code>ruby-openid2</code> 3.2.0<br>
+(<code>~&gt; 3.2</code>) with tag <code>ruby-openid2/v3.2.0</code>.</li>
+</ol>
+
+<h3 id="2-rack-openid-canonical--rack-openid2-fwd">2. rack-openid (canonical) / rack-openid2 (fwd)</h3>
+
+<p>State:</p>
+<ul>
+  <li>RubyGems: <code>rack-openid</code> 1.4.2 (2014), <code>rack-openid2</code> 2.0.3 (2024).</li>
+  <li>
+<code>ruby-openid/rack-openid@master</code> is a stale copy of rack-openid2 (gemspec name is still<br>
+<code>rack-openid2</code>, not kettle-jem templated). <code>ruby-openid/rack-openid2@main</code> is current.</li>
+  <li>Same namespace (<code>Rack::OpenID</code>).</li>
+</ul>
+
+<p>Status: draft PR https://github.com/ruby-openid/rack-openid/pull/7. <code>rack-openid2@main</code><br>
+already held everything from <code>rack-openid@master</code> (incl. PR #5); master history merged with<br>
+<code>-s ours</code>. Open: default branch is <code>master</code>, but CI triggers on <code>main</code>.</p>
+
+<p>Runbook:</p>
+<ol>
+  <li>Bring <code>rack-openid@master</code> up to <code>rack-openid2@main</code>.</li>
+  <li>Rename the gem to <code>rack-openid</code>; depend on <code>ruby-openid ~&gt; 3.2</code>.</li>
+  <li>Release <code>rack-openid</code> 2.1.0.</li>
+  <li>Add <code>fwd/rack-openid2/</code>; release <code>rack-openid2</code> 2.1.0. Archive the <code>rack-openid2</code> repo<br>
+with a README pointer.</li>
+</ol>
+
+<h3 id="2b-rots-dev-dependency-of-rack-openid">2b. rots (dev dependency of rack-openid)</h3>
+
+<p><code>rots</code> (ruby-openid org, the test OpenID server) depends on <code>ruby-openid2 ~&gt; 3.1</code>. Until it<br>
+depends on <code>ruby-openid ~&gt; 3.2</code>, rack-openid’s test bundle loads both <code>ruby-openid</code> and<br>
+<code>ruby-openid2</code>, which both ship <code>lib/openid.rb</code> (Hazard 1). Release a rots update before or<br>
+with rack-openid 2.1.0. Draft PR: https://github.com/ruby-openid/rots/pull/20 (rots 1.1.0);<br>
+rack-openid now requires <code>rots ~&gt; 1.1</code>.</p>
+
+<h3 id="3-omniauth-jwt-canonical--omniauth-jwt2-fwd">3. omniauth-jwt (canonical) / omniauth-jwt2 (fwd)</h3>
+
+<p>State:</p>
+<ul>
+  <li>RubyGems: <code>omniauth-jwt</code> 0.0.2 (2013), <code>omniauth-jwt2</code> 1.0.1 (2026).</li>
+  <li>
+<code>omniauth/omniauth-jwt@main</code> is already a hand-made fwd gem pointing the <em>wrong</em> way<br>
+(depends on <code>omniauth-jwt2</code>, unreleased 0.1.0).</li>
+  <li>Namespaces differ: real code is <code>Omniauth::JWT2</code>, with <code>Omniauth::JWT</code> as an alias.</li>
+</ul>
+
+<p>Runbook:</p>
+<ol>
+  <li>Move the code from omniauth-jwt2 into omniauth-jwt; make <code>Omniauth::JWT</code> the real module.</li>
+  <li>Release <code>omniauth-jwt</code> 1.1.0.</li>
+  <li>Add <code>fwd/omniauth-jwt2/</code> with namespace alias <code>Omniauth::JWT2 = Omniauth::JWT</code>;<br>
+release <code>omniauth-jwt2</code> 1.1.0. Archive the <code>omniauth-jwt2</code> repo.</li>
+</ol>
+
+<p>Side note: omniauth’s real namespace is <code>OmniAuth</code>; a top-level <code>Omniauth</code> is odd.<br>
+Fixing that is breaking, so keep it out of this migration.</p>
+
+<h3 id="re-template-guard-kettle-jem-versions">Re-template guard (kettle-jem versions)</h3>
+
+<ul>
+  <li>kettle-jem 8.0.3: fixes the license-link and RBS-path bugs found in the ruby-openid flip.</li>
+  <li>https://github.com/structuredmerge/structuredmerge-ruby/pull/201 (merged) declares <code>nomono</code><br>
+in <code>Appraisal.root.gemfile</code> ungated; nomono needs Ruby &gt;= 3.2, so Ruby 2.7-3.1 lanes fail to<br>
+resolve. https://github.com/structuredmerge/structuredmerge-ruby/pull/204 gates it.</li>
+  <li>ruby-openid, rack-openid and rots run Ruby 2.7-3.1 lanes: only re-template them with a<br>
+kettle-jem release that includes #204 (not one with #201 alone).</li>
+</ul>
+
+<h2 id="milestones">Milestones</h2>
+
+<ol>
+  <li>Flip ruby-openid by hand, including a hand-written <code>fwd/ruby-openid2/</code>. This is the<br>
+reference output kettle-fwd must reproduce.</li>
+  <li>Extract config loading, write/delete planning, and lock into ast-template<br>
+(kettle-jem specs green).</li>
+  <li>kettle-fwd <code>plan</code>/<code>apply</code>/<code>check</code> reproduce milestone 1’s fwd gem exactly.</li>
+  <li>rack-openid and omniauth-jwt via kettle-fwd (omniauth-jwt exercises namespace aliases).</li>
+  <li>Ownership model in ast-template, if kettle-jem and kettle-fwd collide in practice.</li>
+</ol>
+</div></div>
+
+        <div id="footer">
+  Generated on Tue Dec 15 11:08:11 2026 by
+  <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.9.47 (ruby-4.0.10).
+</div>
+
+      </div>
+    </div>
+  </body>
+</html>

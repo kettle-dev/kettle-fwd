@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.1.7] - 2026-12-15
+
+- TAG: [v0.1.7][0.1.7t]
+- COVERAGE: 99.44% -- 179/180 lines in 7 files
+- BRANCH COVERAGE: 82.93% -- 34/41 branches in 7 files
+- 65.38% documented
+
+### Added
+
 - `kettle-fwd plan|apply|check` generates thin forwarding gems into `fwd/<name>/` of a canonical gem repo, configured by a `fwd:` map in the repo root `.kettle/fwd.yml`; `check` exits 1 on drift, the CHANGELOG is create-only, and extra files are reported but never deleted.
 
 - Generated fwd gems get an optional (default on) post-install message to switch to the canonical gem, optional namespace aliases, a smoke test, README, and license copies.
@@ -38,10 +57,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Require Ruby >= 4.0 (ast-template floor); CI tests MRI only.
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - kettle-jem-template-20260720-004 - MRI-only projects now omit JRuby and
@@ -55,8 +70,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261213-001 - `.gitignore` no longer ignores the main `Gemfile.lock`: templating removes legacy `Gemfile.lock`, `/Gemfile.lock`, and `**/Gemfile.lock` rules, because the lockfile must be committed.
 
 - kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the `ruby-openid` gem in `ruby-openid2/`), passing nomono a `subdirs:` map, so the family `*_DEV` variable resolves them locally.
-
-### Security
 
 ## [0.1.6] - 2026-12-12
 
@@ -301,7 +314,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20260802-001 - Devcontainer JSON files now merge as JSONC,
   preserving comments and trailing commas during template updates.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.7...HEAD
+[0.1.7]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.6...v0.1.7
+[0.1.7t]: https://github.com/kettle-dev/kettle-fwd/releases/tag/v0.1.7
 [0.1.6]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.5...v0.1.6
 [0.1.6t]: https://github.com/kettle-dev/kettle-fwd/releases/tag/v0.1.6
 [0.1.5]: https://github.com/kettle-dev/kettle-fwd/compare/v0.1.4...v0.1.5

@@ -175,22 +175,6 @@ This ensures that all contributions are properly licensed and attributed.</p>
 This repository ships an <code>AGENTS.md</code> with project conventions and is actively developed using <a href="https://go.cloudroom.dev/u9f53f181a">Cloudroom</a>.<br>
 If you want to try Cloudroom, signing up with <a href="https://go.cloudroom.dev/u9f53f181a">my referral link</a> supports ongoing maintenance of this project at no extra cost to you.</p>
 
-<h2 id="ruby-engine-ci-branches">Ruby engine CI branches</h2>
-
-<p>Pull requests run MRI workflows by default. JRuby and TruffleRuby workflows are<br>
-available by branch naming convention so ordinary PRs do not spend CI time on<br>
-alternate Ruby engines.</p>
-
-<ul>
-  <li>Use a branch named <code>jruby/*</code> to run JRuby workflows for a pull request.</li>
-  <li>Use a branch named <code>truffleruby/*</code> to run TruffleRuby workflows for a pull<br>
-request.</li>
-  <li>Use a branch named <code>engines/*</code> to run both JRuby and TruffleRuby workflows for<br>
-a pull request.</li>
-</ul>
-
-<p>Pushes to the default branch continue to run the configured engine workflows.</p>
-
 <h2 id="os-platform-ci-branches">OS platform CI branches</h2>
 
 <p>Pull requests run Linux workflows by default. macOS workflows are available by<br>
@@ -319,7 +303,7 @@ for example <code>feat(core): ✨ add feature</code>. Emoji-first subjects remai
 
 <p>From time to time the <a href="https://github.com/appraisal-rb/appraisal2">appraisal2</a> gemfiles in <code>gemfiles/</code> will need to be updated.<br>
 Generated appraisal and CI workflow floors are controlled by <code>ruby.test_minimum</code><br>
-in <code>.structuredmerge/kettle-jem.yml</code>; this project was templated with <code>ruby.test_minimum: 3.2.0</code>.<br>
+in <code>.structuredmerge/kettle-jem.yml</code>; this project was templated with <code>ruby.test_minimum: 4.0.0</code>.<br>
 That value describes the lowest Ruby version expected to run the test/development<br>
 toolchain, and it may be higher than the gemspec runtime floor.</p>
 
