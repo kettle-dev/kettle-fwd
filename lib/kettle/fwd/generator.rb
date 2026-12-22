@@ -54,6 +54,7 @@ module Kettle
           "KF|PACKAGE_FILES" => package_files.map { |f| "    #{f.gsub(" ", "\\ ")}" }.join("\n"),
           "KF|LICENSE_LINKS" => license_links,
           "KF|NAMESPACE_NOTE" => namespace_note,
+          "KF|RUNTIME_WARNING" => runtime_warning,
           "KF|ALIASES" => aliases
         }
       end
@@ -87,6 +88,13 @@ module Kettle
 
       def package_files
         ["lib/#{config.name}.rb", "README.md", "CHANGELOG.md", *canonical.license_files]
+      end
+
+      def runtime_warning
+        return "" unless config.runtime_warning?
+
+        message = "#{config.name} forwards to #{canonical.name}; use bundle remove #{config.name} && bundle add #{canonical.name}.\n".inspect
+        "if defined?(Warning) && Warning.respond_to?(:[])\n  Warning.warn(#{message}, category: :deprecated)\nelse\n  warn #{message}\nend\n"
       end
 
       def license_links

@@ -36,7 +36,7 @@ kettle-fwd scaffolds and maintains fwd gems. It is the second consumer of `ast-t
 - Executable wrappers for executables the last real release shipped.
 - Optional namespace aliases (`Old = New`), only when namespaces differ.
 - Optional runtime deprecation warning (default off), via
-  `Warning.warn(msg, category: :deprecated)`.
+  `Warning.warn(msg, category: :deprecated)` (implemented; older Rubies use `warn`).
 - `README.md`, `CHANGELOG.md`, `LICENSE*` (copied from canonical), one smoke spec.
 
 ## Config sketch

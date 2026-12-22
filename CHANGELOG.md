@@ -22,6 +22,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Validate that each canonical requirement includes the canonical gem version before planning or applying a forwarder.
 
+- Support an optional runtime deprecation warning for generated forwarding gems.
+
 ### Changed
 
 ### Deprecated
