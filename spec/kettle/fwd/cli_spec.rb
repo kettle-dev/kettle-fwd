@@ -125,6 +125,31 @@ RSpec.describe Kettle::Fwd::CLI do
     end
   end
 
+  context "with canonical version requirements" do
+    it "accepts a requirement satisfied by the canonical version" do
+      File.write(File.join(root, ".kettle", "fwd.yml"), "fwd:\n  old-gem:\n    canonical_requirement: '~> 2.3'\n")
+      expect(run("apply")).to eq(0)
+      spec = Gem::Specification.load(File.join(root, "fwd", "old-gem", "old-gem.gemspec"))
+      expect(spec.runtime_dependencies.first.requirement.to_s).to eq("~> 2.3")
+    end
+
+    it "rejects an excluded canonical version before writing any forwarder" do
+      File.write(File.join(root, ".kettle", "fwd.yml"), "fwd:\n  first-gem: {}\n  old-gem:\n    canonical_requirement: '~> 3.0'\n")
+      expect(run("apply")).to eq(2)
+      expect(err.string).to include("fwd.old-gem.canonical_requirement", "new-gem 2.3.4")
+      expect(File.exist?(File.join(root, "fwd"))).to be(false)
+    end
+
+    ["not a requirement", 3, false].each do |value|
+      it "rejects invalid requirement #{value.inspect} without writing" do
+        File.write(File.join(root, ".kettle", "fwd.yml"), {"fwd" => {"old-gem" => {"canonical_requirement" => value}}}.to_yaml)
+        expect(run("apply")).to eq(2)
+        expect(err.string).to include("fwd.old-gem.canonical_requirement")
+        expect(File.exist?(File.join(root, "fwd"))).to be(false)
+      end
+    end
+  end
+
   {
     "no fwd mapping" => ["other: 1\n", "must have a `fwd:` mapping"],
     "a non-mapping entry" => ["fwd:\n  old-gem: 3\n", "fwd.old-gem must be a mapping"],

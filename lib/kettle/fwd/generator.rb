@@ -15,6 +15,7 @@ module Kettle
       def initialize(config, canonical, **_options)
         @config = config
         @canonical = canonical
+        validate_requirement!
       end
 
       def dir = File.join("fwd", config.name)
@@ -58,6 +59,23 @@ module Kettle
       end
 
       private
+
+      def validate_requirement!
+        value = config["canonical_requirement"]
+        value = canonical.default_requirement if value.nil?
+        unless value.is_a?(String)
+          raise Error, "fwd.#{config.name}.canonical_requirement must be a RubyGems requirement string"
+        end
+
+        begin
+          requirement = Gem::Requirement.new(value)
+        rescue Gem::Requirement::BadRequirementError
+          raise Error, "fwd.#{config.name}.canonical_requirement is invalid: #{value.inspect}"
+        end
+        return if requirement.satisfied_by?(canonical.version)
+
+        raise Error, "fwd.#{config.name}.canonical_requirement #{value.inspect} excludes #{canonical.name} #{canonical.version}"
+      end
 
       def render(template)
         content = File.read(File.join(TEMPLATES, template))

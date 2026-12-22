@@ -59,6 +59,9 @@ fwd:
 Users can silence the post-install message with `<FWD_GEM>_NO_POST_INSTALL_MESSAGE=1`
 (e.g. `RUBY_OPENID2_NO_POST_INSTALL_MESSAGE=1`).
 
+`canonical_requirement` must be a valid RubyGems requirement that includes the version in
+the canonical gemspec. All commands reject an invalid or incompatible requirement.
+
 ## 🔧 Basic Usage
 
 Run from the canonical gem's repo root (or pass `--root DIR`):

@@ -66,7 +66,7 @@ tag_prefix: "ruby-openid2/"
    (files, executables, require paths); read the canonical gemspec in the repo root
    (name, version, files, namespace).
 2. **Validate:** no require-path overlap between shims and canonical files; namespace
-   alias targets exist; canonical requirement matches the canonical version.
+   alias targets exist; canonical requirement matches the canonical version (implemented).
 3. **Render:** templates via `Ast::Template::TokenApplication` (namespace `KF|`).
 4. **Plan:** `Ast::Template::Strategies` per file:
    - `accept_template`: shims, `lib/<fwd>.rb`, bin wrappers
