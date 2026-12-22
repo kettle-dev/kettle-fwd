@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Validate that each canonical requirement includes the canonical gem version before planning or applying a forwarder.
+
 ### Changed
 
 ### Deprecated
