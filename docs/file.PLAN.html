@@ -230,7 +230,7 @@ tag_prefix: &quot;ruby-openid2/&quot;
 (name, version, files, namespace).</li>
   <li>
 <strong>Validate:</strong> no require-path overlap between shims and canonical files; namespace<br>
-alias targets exist; canonical requirement matches the canonical version.</li>
+alias targets exist; canonical requirement matches the canonical version (implemented).</li>
   <li>
 <strong>Render:</strong> templates via <code>Ast::Template::TokenApplication</code> (namespace <code>KF|</code>).</li>
   <li>
@@ -330,8 +330,12 @@ releasing a gem from a subdirectory.</p>
   <li>Same namespace (<code>OpenID</code>). <code>ruby-openid2</code> already ships a <code>lib/ruby-openid.rb</code> shim.</li>
 </ul>
 
-<p>Status: repo renamed to <code>ruby-openid/ruby-openid</code> (done). Draft PR:<br>
-https://github.com/ruby-openid/ruby-openid/pull/70 (rename, <code>fwd/ruby-openid2/</code>, Ruby 4.0 fix).</p>
+<p>Status (2026-12-16): the repo was renamed to <code>ruby-openid/ruby-openid</code>.<br>
+<a href="https://github.com/ruby-openid/ruby-openid/pull/70">PR #70</a> (canonical rename, hand-written<br>
+forwarder, and Ruby 4.0 fix), <a href="https://github.com/ruby-openid/ruby-openid/pull/73">#73</a><br>
+(root config), and <a href="https://github.com/ruby-openid/ruby-openid/pull/74">#74</a> (regenerated<br>
+forwarder) are merged. RubyGems still lists <code>ruby-openid</code> 2.9.2 and <code>ruby-openid2</code> 3.1.0;<br>
+the planned releases have not yet shipped.</p>
 
 <p>Runbook:</p>
 <ol>
@@ -345,7 +349,7 @@ https://github.com/ruby-openid/ruby-openid/pull/70 (rename, <code>fwd/ruby-openi
 
 <h3 id="2-rack-openid-canonical--rack-openid2-fwd">2. rack-openid (canonical) / rack-openid2 (fwd)</h3>
 
-<p>State:</p>
+<p>State before the migration:</p>
 <ul>
   <li>RubyGems: <code>rack-openid</code> 1.4.2 (2014), <code>rack-openid2</code> 2.0.3 (2024).</li>
   <li>
@@ -354,9 +358,12 @@ https://github.com/ruby-openid/ruby-openid/pull/70 (rename, <code>fwd/ruby-openi
   <li>Same namespace (<code>Rack::OpenID</code>).</li>
 </ul>
 
-<p>Status: draft PR https://github.com/ruby-openid/rack-openid/pull/7. <code>rack-openid2@main</code><br>
-already held everything from <code>rack-openid@master</code> (incl. PR #5); master history merged with<br>
-<code>-s ours</code>. Open: default branch is <code>master</code>, but CI triggers on <code>main</code>.</p>
+<p>Status (2026-12-16): <a href="https://github.com/ruby-openid/rack-openid/pull/7">PR #7</a> (canonical<br>
+rename and forwarder), <a href="https://github.com/ruby-openid/rack-openid/pull/8">#8</a> (regenerated<br>
+forwarder), and <a href="https://github.com/ruby-openid/rack-openid/pull/9">#9</a> (retemplate) are<br>
+merged. <a href="https://github.com/ruby-openid/rack-openid/pull/10">#10</a> removed the empty <code>REEK</code>.<br>
+The default branch is <code>master</code>. RubyGems still lists <code>rack-openid</code> 1.4.2 and <code>rack-openid2</code><br>
+2.0.3; the planned releases have not yet shipped.</p>
 
 <p>Runbook:</p>
 <ol>
@@ -369,11 +376,11 @@ with a README pointer.</li>
 
 <h3 id="2b-rots-dev-dependency-of-rack-openid">2b. rots (dev dependency of rack-openid)</h3>
 
-<p><code>rots</code> (ruby-openid org, the test OpenID server) depends on <code>ruby-openid2 ~&gt; 3.1</code>. Until it<br>
-depends on <code>ruby-openid ~&gt; 3.2</code>, rack-openid’s test bundle loads both <code>ruby-openid</code> and<br>
+<p>The published <code>rots</code> 1.0.0 (the test OpenID server) depends on <code>ruby-openid2 ~&gt; 3.1</code>. Until an<br>
+updated rots depending on <code>ruby-openid ~&gt; 3.2</code> is released, rack-openid’s test bundle loads both <code>ruby-openid</code> and<br>
 <code>ruby-openid2</code>, which both ship <code>lib/openid.rb</code> (Hazard 1). Release a rots update before or<br>
-with rack-openid 2.1.0. Draft PR: https://github.com/ruby-openid/rots/pull/20 (rots 1.1.0);<br>
-rack-openid now requires <code>rots ~&gt; 1.1</code>.</p>
+with rack-openid 2.1.0. <a href="https://github.com/ruby-openid/rots/pull/20">PR #20</a> (rots 1.1.0)<br>
+is merged, and rack-openid requires <code>rots ~&gt; 1.1</code>; RubyGems still lists rots 1.0.0.</p>
 
 <h3 id="3-omniauth-jwt-canonical--omniauth-jwt2-fwd">3. omniauth-jwt (canonical) / omniauth-jwt2 (fwd)</h3>
 
@@ -403,7 +410,7 @@ Fixing that is breaking, so keep it out of this migration.</p>
   <li>kettle-jem 8.0.3: fixes the license-link and RBS-path bugs found in the ruby-openid flip.</li>
   <li>https://github.com/structuredmerge/structuredmerge-ruby/pull/201 (merged) declares <code>nomono</code><br>
 in <code>Appraisal.root.gemfile</code> ungated; nomono needs Ruby &gt;= 3.2, so Ruby 2.7-3.1 lanes fail to<br>
-resolve. https://github.com/structuredmerge/structuredmerge-ruby/pull/204 gates it.</li>
+resolve. https://github.com/structuredmerge/structuredmerge-ruby/pull/204 (merged) gates it.</li>
   <li>ruby-openid, rack-openid and rots run Ruby 2.7-3.1 lanes: only re-template them with a<br>
 kettle-jem release that includes #204 (not one with #201 alone).</li>
 </ul>
