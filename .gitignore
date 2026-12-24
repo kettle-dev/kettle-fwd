@@ -44,3 +44,10 @@ Appraisal.*.gemfile.lock
 *~
 # Sentinels
 .floss_funding.*.lock
+
+# Build Artifacts
+
+# Bundler
+Gemfile.local.lock
+# Specs
+/spec/internal/log/
