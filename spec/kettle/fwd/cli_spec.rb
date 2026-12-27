@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "kettle/fwd"
+require "open3"
+require "rbconfig"
 require "stringio"
 require "tmpdir"
 
@@ -78,6 +80,41 @@ RSpec.describe Kettle::Fwd::CLI do
 
     expect(read("lib/old-gem.rb")).to end_with(%(require "new-gem"\n))
     expect(read("README.md")).to include("the namespace (`NewGem`)", "[MIT](MIT.md)")
+  end
+
+  context "with runtime warnings" do
+    def require_forwarder(warning_flag)
+      lib = File.join(root, "fwd", "old-gem", "lib")
+      File.write(File.join(lib, "new-gem.rb"), "CANONICAL_LOADED = true\n")
+      Open3.capture3(RbConfig.ruby, warning_flag, "-I", lib, "-e", 'require "old-gem"; abort "not loaded" unless CANONICAL_LOADED')
+    end
+
+    it "does not warn by default" do
+      expect(run("apply")).to eq(0)
+      _, stderr, status = require_forwarder("-W:deprecated")
+      expect(status).to be_success
+      expect(stderr).to eq("")
+    end
+
+    it "warns only when deprecation warnings are enabled" do
+      File.write(File.join(root, ".kettle", "fwd.yml"), "fwd:\n  old-gem:\n    runtime_warning: true\n")
+      expect(run("apply")).to eq(0)
+
+      _, stderr, status = require_forwarder("-W:deprecated")
+      expect(status).to be_success
+      expect(stderr).to include("old-gem forwards to new-gem", "bundle remove old-gem && bundle add new-gem")
+
+      _, stderr, status = require_forwarder("-W:no-deprecated")
+      expect(status).to be_success
+      expect(stderr).to eq("")
+    end
+
+    it "rejects non-boolean settings" do
+      File.write(File.join(root, ".kettle", "fwd.yml"), "fwd:\n  old-gem:\n    runtime_warning: 'false'\n")
+      expect(run("apply")).to eq(2)
+      expect(err.string).to include("runtime_warning must be true or false")
+      expect(File.exist?(File.join(root, "fwd"))).to be(false)
+    end
   end
 
   it "check exits 1 on drift and never overwrites the CHANGELOG" do

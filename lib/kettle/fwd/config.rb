@@ -41,6 +41,14 @@ module Kettle
         settings.fetch("post_install_message", true)
       end
 
+      def runtime_warning?
+        value = settings.fetch("runtime_warning", false)
+        unless value == true || value == false
+          raise Error, "fwd.#{name}.runtime_warning must be true or false"
+        end
+        value
+      end
+
       def tag_prefix
         settings.fetch("tag_prefix", "#{name}/")
       end

@@ -51,6 +51,7 @@ fwd:
     canonical_requirement: "~> 3.2" # default: ~> MAJOR.MINOR of the canonical version
     canonical_entrypoint: ruby-openid # default: canonical gem name
     post_install_message: true     # default: true
+    runtime_warning: false         # optional deprecation warning on require
     tag_prefix: "ruby-openid2/"    # default: "<fwd-gem>/"
     namespaces:                    # optional constant aliases
       - {from: "OldName", to: "OpenID"}
@@ -61,6 +62,9 @@ Users can silence the post-install message with `<FWD_GEM>_NO_POST_INSTALL_MESSA
 
 `canonical_requirement` must be a valid RubyGems requirement that includes the version in
 the canonical gemspec. All commands reject an invalid or incompatible requirement.
+
+Set `runtime_warning: true` to warn when the forwarder is required. Ruby 2.7 and newer
+respect the `deprecated` warning category; older Rubies emit an ordinary warning.
 
 ## 🔧 Basic Usage
 

@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Optional `runtime_warning` setting emits a deprecation warning when the forwarder is required
+
 ### Changed
 
 ### Deprecated
